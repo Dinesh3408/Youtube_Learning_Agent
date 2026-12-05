@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    image: youtube-learning-agent:latest
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - agent-data:/app/data
+      - agent-logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  agent-data:
+  agent-logs:
